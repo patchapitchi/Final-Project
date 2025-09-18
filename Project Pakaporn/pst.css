@@ -1,0 +1,60 @@
+body {
+    background-color: #a8d0e6;
+    margin: 0;
+    padding: 0;
+    height: 100vh; 
+}
+h1 {
+     text-align: center;
+     font-family: 'Outfit', sans-serif;
+}
+.lesson-box {
+    width: 100%;              /* ให้กรอบเต็มความกว้างของหน้าจอ */   /* กรอบสีดำ */
+    padding: 20px 0;          /* padding บน-ล่างเท่านั้น */
+    text-align: center;       /* จัดข้อความให้อยู่ตรงกลาง */
+    background: linear-gradient(45deg, #eee2e9, #f871ae);
+}
+.content-box {
+    background-color: #ffffff;
+    margin: 20px 20px;      /* ระยะห่างจากด้านซ้าย-ขวา */
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+div.content-box{
+     font-family: 'Outfit', sans-serif;
+}
+div.ls {
+     font-family: 'Mitr', sans-serif;
+}
+div.tb {
+    font-family: 'Outfit', sans-serif;
+}
+.content-box2 {
+    margin-right: 1090px;
+    background-color: #ffffff;      
+    padding: 20px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.content-box3 {
+    margin-right: 900px;
+    background-color: #ffffff;      
+    padding: 20px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.content-box4 {
+    margin-right: 900px;
+    background-color: #ffffff;      
+    padding: 20px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.underline-text {
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 5px;
+    margin-bottom: 10px; 
+}
+
+

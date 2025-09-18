@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: 
+                radial-gradient(circle at 15% 85%, rgba(33, 150, 243, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 85% 15%, rgba(63, 81, 181, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(25, 118, 210, 0.15) 0%, transparent 60%),
+                linear-gradient(135deg, #0a0a23 0%, #1a1a3a 20%, #1e3a5f 40%, #2c5282 60%, #1a202c 80%, #050810 100%);
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            z-index: 20;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #FFD700;
+            text-shadow: 
+                0 0 10px #FFD700,
+                0 0 20px #FFD700,
+                0 0 30px #FFA500,
+                3px 3px 0px #8B4513;
+            margin-bottom: 60px;
+            text-align: center;
+            animation: title-glow 4s ease-in-out infinite alternate;
+            letter-spacing: 3px;
+        }
+
+        @keyframes title-glow {
+            0% {
+                text-shadow: 
+                    0 0 10px #FFD700,
+                    0 0 20px #FFD700,
+                    0 0 30px #FFA500,
+                    3px 3px 0px #8B4513;
+            }
+            100% {
+                text-shadow: 
+                    0 0 15px #FFD700,
+                    0 0 25px #FFD700,
+                    0 0 35px #FFA500,
+                    0 0 45px #FF8C00,
+                    3px 3px 0px #8B4513;
+            }
+        }
+
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            align-items: center;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        button {
+            padding: 20px 40px;
+            font-size: 1.4rem;
+            font-weight: 600;
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(145deg, #1976d2, #2196f3, #42a5f5);
+            color: white;
+            border: 3px solid #90caf9;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 
+                0 8px 25px rgba(25, 118, 210, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                0 0 20px rgba(144, 202, 249, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            min-width: 350px;
+            text-align: center;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        button:nth-child(1) { animation-delay: 0s; }
+        button:nth-child(2) { animation-delay: 2s; }
+        button:nth-child(3) { animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) scale(1);
+            }
+            50% {
+                transform: translateY(-10px) scale(1.02);
+            }
+        }
+
+        button:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        button:hover:before {
+            left: 100%;
+        }
+
+        button:hover {
+            background: linear-gradient(145deg, #42a5f5, #64b5f6, #90caf9);
+            box-shadow: 
+                0 12px 35px rgba(25, 118, 210, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3),
+                0 0 30px rgba(144, 202, 249, 0.6),
+                0 0 50px rgba(33, 150, 243, 0.4);
+            transform: translateY(-5px) scale(1.05);
+            border-color: #bbdefb;
+        }
+
+        button:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        /* Stars */
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { 
+                opacity: 0.2; 
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 1; 
+                transform: scale(1.8);
+                box-shadow: 0 0 15px white, 0 0 25px rgba(255, 255, 255, 0.5);
+            }
+        }
+
+        /* Fireflies */
+        .firefly {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, #ffff00, #ffa500);
+            border-radius: 50%;
+            box-shadow: 
+                0 0 15px #ffff00,
+                0 0 25px #ffff00,
+                0 0 35px #ffa500;
+            animation: float-firefly 12s infinite ease-in-out;
+            z-index: 15;
+        }
+
+        @keyframes float-firefly {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px) scale(1);
+                opacity: 0.8;
+            }
+            25% {
+                transform: translateY(-30px) translateX(20px) scale(1.1);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-15px) translateX(-25px) scale(0.9);
+                opacity: 0.7;
+            }
+            75% {
+                transform: translateY(-40px) translateX(15px) scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        /* Monkeys */
+        .monkey {
+            position: absolute;
+            font-size: 4rem;
+            z-index: 25;
+            filter: drop-shadow(0 0 10px rgba(139, 69, 19, 0.5));
+        }
+
+        .monkey.top-left {
+            top: 10%;
+            left: 8%;
+            animation: monkey-swing 8s infinite ease-in-out;
+        }
+
+        .monkey.top-right {
+            top: 15%;
+            right: 10%;
+            animation: monkey-bounce 6s infinite ease-in-out;
+            animation-delay: 2s;
+        }
+
+        
+
+        @keyframes monkey-swing {
+            0%, 100% {
+                transform: rotate(-15deg) translateY(0px);
+            }
+            50% {
+                transform: rotate(15deg) translateY(-20px);
+            }
+        }
+
+        @keyframes monkey-bounce {
+            0%, 100% {
+                transform: translateY(0px) scale(1);
+            }
+            50% {
+                transform: translateY(-25px) scale(1.1);
+            }
+        }
+
+        @keyframes monkey-hang {
+            0%, 100% {
+                transform: translateX(-50%) rotate(-5deg) translateY(0px);
+            }
+            50% {
+                transform: translateX(-50%) rotate(5deg) translateY(-15px);
+            }
+        }
+
+        /* Trees */
+        .tree {
+            position: absolute;
+            bottom: 0;
+            font-size: 12rem;
+            z-index: 10;
+            filter: brightness(0.6) contrast(1.3) hue-rotate(20deg);
+        }
+
+        .tree.left {
+            left: 2%;
+            animation: sway-left 5s infinite ease-in-out;
+        }
+
+        .tree.right {
+            right: 2%;
+            animation: sway-right 5s infinite ease-in-out;
+            animation-delay: 2.5s;
+        }
+
+        @keyframes sway-left {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        @keyframes sway-right {
+            0%, 100% { transform: rotate(3deg); }
+            50% { transform: rotate(-3deg); }
+        }
+
+        /* Moon */
+        .moon {
+            position: absolute;
+            top: 8%;
+            right: 15%;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #fff8dc, #f0e68c, #daa520);
+            box-shadow: 
+                0 0 30px rgba(255, 248, 220, 0.6),
+                0 0 60px rgba(255, 248, 220, 0.4),
+                inset -10px -10px 0 rgba(218, 165, 32, 0.2);
+            z-index: 5;
+            animation: moon-glow 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes moon-glow {
+            0% {
+                box-shadow: 
+                    0 0 30px rgba(255, 248, 220, 0.6),
+                    0 0 60px rgba(255, 248, 220, 0.4),
+                    inset -10px -10px 0 rgba(218, 165, 32, 0.2);
+            }
+            100% {
+                box-shadow: 
+                    0 0 40px rgba(255, 248, 220, 0.8),
+                    0 0 80px rgba(255, 248, 220, 0.6),
+                    inset -10px -10px 0 rgba(218, 165, 32, 0.3);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+                margin-bottom: 40px;
+            }
+            
+            button {
+                font-size: 1.1rem;
+                padding: 15px 25px;
+                min-width: 280px;
+            }
+            
+            .monkey {
+                font-size: 2.5rem;
+            }
+            
+            .tree {
+                font-size: 8rem;
+            }
+            
+            .moon {
+                width: 70px;
+                height: 70px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            button {
+                font-size: 1rem;
+                min-width: 250px;
+            }
+            
+            .tree {
+                font-size: 6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>LESSON</h1>
+        <div class="button-container">
+            <button onclick="window.location.href='pst.html'">To Be Present Simple Tense</button>
+            <button onclick="window.location.href='pt.html'">To Be Past Tense</button>
+            <button onclick="window.location.href='pp.html'">To Be Present Perfect</button>
+            <button onclick="window.location.href='verb3.html'">Verb 3 form</button>
+            <br>
+            <button onclick="window.location.href='about_us.html'">About Us</button>
+        </div>
+    </div>
+
+    <!-- Moon -->
+    <div class="moon"></div>
+
+    <!-- Monkey characters -->
+    <div class="monkey top-left">🐒</div>
+    <div class="monkey top-right">🐒</div>
+    <div class="monkey hanging">🐒</div>
+
+    <!-- Trees -->
+    <div class="tree left">🌲</div>
+    <div class="tree right">🌳</div>
+
+    <script>
+        // Generate stars dynamically
+        function createStars() {
+            const starCount = 120;
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 70 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                document.body.appendChild(star);
+            }
+        }
+
+        // Generate fireflies dynamically
+        function createFireflies() {
+            const fireflyCount = 15;
+            for (let i = 0; i < fireflyCount; i++) {
+                const firefly = document.createElement('div');
+                firefly.className = 'firefly';
+                firefly.style.left = Math.random() * 100 + '%';
+                firefly.style.top = (Math.random() * 60 + 20) + '%';
+                firefly.style.animationDelay = Math.random() * 12 + 's';
+                firefly.style.animationDuration = (Math.random() * 6 + 8) + 's';
+                document.body.appendChild(firefly);
+            }
+        }
+
+        // Make fireflies react to mouse movement
+        document.addEventListener('mousemove', function(e) {
+            const fireflies = document.querySelectorAll('.firefly');
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+
+            fireflies.forEach(firefly => {
+                const rect = firefly.getBoundingClientRect();
+                const fireflyX = rect.left + rect.width / 2;
+                const fireflyY = rect.top + rect.height / 2;
+                
+                const distance = Math.sqrt(
+                    Math.pow(mouseX - fireflyX, 2) + Math.pow(mouseY - fireflyY, 2)
+                );
+
+                if (distance < 120) {
+                    const intensity = (120 - distance) / 120;
+                    firefly.style.transform = `scale(${1 + intensity * 0.8})`;
+                    firefly.style.boxShadow = `
+                        0 0 ${15 + intensity * 15}px #ffff00,
+                        0 0 ${25 + intensity * 25}px #ffff00,
+                        0 0 ${35 + intensity * 35}px #ffa500
+                    `;
+                } else {
+                    firefly.style.transform = 'scale(1)';
+                    firefly.style.boxShadow = `
+                        0 0 15px #ffff00,
+                        0 0 25px #ffff00,
+                        0 0 35px #ffa500
+                    `;
+                }
+            });
+        });
+
+        // Add magical sparkles on button hover
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mouseenter', function() {
+                for (let i = 0; i < 8; i++) {
+                    setTimeout(() => {
+                        const rect = button.getBoundingClientRect();
+                        createSparkle(
+                            rect.left + Math.random() * rect.width,
+                            rect.top + Math.random() * rect.height
+                        );
+                    }, i * 50);
+                }
+            });
+        });
+
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.style.position = 'fixed';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            sparkle.style.width = '8px';
+            sparkle.style.height = '8px';
+            sparkle.style.background = '#FFD700';
+            sparkle.style.borderRadius = '50%';
+            sparkle.style.pointerEvents = 'none';
+            sparkle.style.zIndex = '1000';
+            sparkle.style.boxShadow = '0 0 15px #FFD700';
+            sparkle.style.animation = 'sparkle-magic 2s ease-out forwards';
+            
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 2000);
+        }
+
+        // Add sparkle animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes sparkle-magic {
+                0% {
+                    transform: scale(0) rotate(0deg);
+                    opacity: 1;
+                }
+                50% {
+                    transform: scale(2) rotate(180deg);
+                    opacity: 0.8;
+                }
+                100% {
+                    transform: scale(0) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize the magical forest
+        window.onload = function() {
+            createStars();
+            createFireflies();
+        };
+
+        // Add gentle ambient sounds (optional - commented out)
+        /*
+        const ambientAudio = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmohATCG0fPVjr8JJHfI7+GQOQ4PZrjr7KBPGw9MqOT0s2AUBlCJ1vCzZREJJXnK8N8lHMcAAA==');
+        ambientAudio.loop = true;
+        ambientAudio.volume = 0.1;
+        document.addEventListener('click', () => {
+            ambientAudio.play().catch(e => console.log('Audio play failed'));
+        }, { once: true });
+        */
+    </script>
+</body>
+</html>

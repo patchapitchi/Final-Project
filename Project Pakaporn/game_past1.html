@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monkey Be Past! - ESL Grammar Game</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #0a1a2e 0%, #16213e 30%, #1a3d5c 70%, #2d5a87 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .firefly {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffeb3b;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ffeb3b;
+            animation: float 4s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            33% { transform: translateY(-20px) translateX(15px); }
+            66% { transform: translateY(-10px) translateX(-10px); }
+        }
+
+        /* Home Button */
+        .home-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .home-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 152, 0, 0.5);
+            background: linear-gradient(135deg, #ffb74d, #ff9800);
+        }
+
+        .home-button:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        .home-icon {
+            font-size: 1.3rem;
+            animation: homeFloat 2s infinite ease-in-out;
+        }
+
+        @keyframes homeFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-2px); }
+        }
+
+        /* Game Container */
+        .game-container {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .game-header {
+            text-align: center;
+            margin-bottom: 30px;
+            margin-top: 20px;
+        }
+
+        .game-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #ffeb3b;
+            text-shadow: 0 0 20px rgba(255, 235, 59, 0.5);
+            margin-bottom: 10px;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            0% { text-shadow: 0 0 20px rgba(255, 235, 59, 0.5); }
+            100% { text-shadow: 0 0 30px rgba(255, 235, 59, 0.8); }
+        }
+
+        .game-subtitle {
+            font-size: 1.2rem;
+            color: #81c784;
+            margin-bottom: 20px;
+        }
+
+        /* Score and Timer */
+        .game-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 2px solid rgba(255, 235, 59, 0.3);
+            color: #fff;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Monkey Characters */
+        .monkey {
+            font-size: 2rem;
+            display: inline-block;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Game Area */
+        .game-area {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            border: 2px solid rgba(129, 199, 132, 0.3);
+            backdrop-filter: blur(15px);
+            margin-bottom: 30px;
+        }
+
+        .question-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .question-text {
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .sentence-parts {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+            min-height: 80px;
+        }
+
+        .sentence-part {
+            background: rgba(129, 199, 132, 0.8);
+            color: #1a0f3a;
+            padding: 12px 20px;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border: 3px solid transparent;
+        }
+
+        .sentence-gap {
+            background: rgba(255, 235, 59, 0.2);
+            border: 3px dashed #ffeb3b;
+            min-width: 80px;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            color: #ffeb3b;
+            transition: all 0.3s ease;
+        }
+
+        .sentence-gap.drag-over {
+            background: rgba(255, 235, 59, 0.4);
+            transform: scale(1.1);
+        }
+
+        .verb-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .verb-option {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 20px;
+            font-size: 1.4rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+            user-select: none;
+        }
+
+        .verb-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.5);
+        }
+
+        .verb-option.dragging {
+            opacity: 0.5;
+            transform: rotate(5deg);
+        }
+
+        .verb-option.correct {
+            background: linear-gradient(135deg, #4caf50, #45a049);
+            animation: correctPulse 0.5s ease;
+        }
+
+        .verb-option.incorrect {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes correctPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* Feedback */
+        .feedback {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.5rem;
+            font-weight: 600;
+            min-height: 40px;
+        }
+
+        .feedback.correct {
+            color: #4caf50;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .feedback.incorrect {
+            color: #f44336;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Next Button */
+        .next-btn {
+            background: linear-gradient(135deg, #ffeb3b, #fbc02d);
+            color: #1a0f3a;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 235, 59, 0.3);
+            display: none;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 235, 59, 0.5);
+        }
+
+        /* Final Score Screen */
+        .final-screen {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 20px;
+            border: 3px solid #ffeb3b;
+        }
+
+        .final-title {
+            font-size: 2.5rem;
+            color: #ffeb3b;
+            margin-bottom: 20px;
+        }
+
+        .final-score {
+            font-size: 2rem;
+            color: #81c784;
+            margin-bottom: 30px;
+        }
+
+        .stars-rating {
+            font-size: 3rem;
+            margin: 20px 0;
+        }
+
+        .final-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .replay-btn, .home-final-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .replay-btn {
+            background: linear-gradient(135deg, #4caf50, #45a049);
+            color: white;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .replay-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.5);
+        }
+
+        .home-final-btn {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 152, 0, 0.3);
+        }
+
+        .home-final-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 152, 0, 0.5);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .game-title {
+                font-size: 2.5rem;
+            }
+            
+            .sentence-parts {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .verb-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .game-stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .home-button {
+                padding: 10px 15px;
+                font-size: 1rem;
+            }
+            
+            .final-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .replay-btn, .home-final-btn {
+                width: 200px;
+                justify-content: center;
+            }
+        }
+
+        /* Hide elements initially */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+   
+    <!-- Animated Background -->
+    <div class="stars" id="stars"></div>
+    
+    <div class="game-container">
+        <!-- Header -->
+        <div class="game-header">
+            <h1 class="game-title">🐒 Monkey Be Past! 🌟</h1>
+            <p class="game-subtitle">Practice the past tense of "to be" (was/were) with our jungle friends!</p>
+        </div>
+
+        <!-- Game Stats -->
+        <div class="game-stats">
+            <div class="stat-item">
+                <span class="monkey">🐒</span> Score: <span id="score">0</span>
+            </div>
+            <div class="stat-item">
+                Question: <span id="questionNum">1</span>/10
+            </div>
+            <div class="stat-item">
+                <span class="monkey">⏰</span> Time: <span id="timer">60</span>s
+            </div>
+        </div>
+
+        <!-- Game Area -->
+        <div class="game-area">
+            <div class="question-container">
+                <div class="question-text" id="questionText">Complete the sentence by dragging the correct past tense verb!</div>
+                
+                <div class="sentence-parts" id="sentenceParts">
+                    <!-- Sentence parts will be inserted here -->
+                </div>
+                
+                <div class="verb-options" id="verbOptions">
+                    <!-- Verb options will be inserted here -->
+                </div>
+                
+                <div class="feedback" id="feedback"></div>
+                
+                <button class="next-btn" id="nextBtn">Next Question 🐒</button>
+            </div>
+        </div>
+
+        <!-- Final Score Screen -->
+        <div class="final-screen" id="finalScreen">
+            <h2 class="final-title">🎉 Great Job! 🎉</h2>
+            <div class="final-score">Your Score: <span id="finalScore">0</span>/10</div>
+            <div class="stars-rating" id="starsRating">⭐⭐⭐</div>
+            <div style="font-size: 2rem; margin: 20px 0;">
+                <span class="monkey">🐒</span><span class="monkey">🐒</span><span class="monkey">🐒</span>
+            </div>
+            <div class="final-buttons">
+                <button class="replay-btn" onclick="startGame()">
+                    <span>🔄</span>
+                    <span>Play Again!</span>
+                </button>
+                <button class="home-final-btn" onclick="location.href='lession.html'">
+                    <span>🏠</span>
+                    <span>Back Home</span>
+                </button>
+                <button class="home-final-btn" onclick="location.href='pt.html'">
+                    <span>Back to lession</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game State
+        let currentQuestion = 0;
+        let score = 0;
+        let timeLeft = 60;
+        let gameTimer;
+        let questions = [];
+
+        // Question Bank - Past Simple "To Be" (was/were)
+        const questionBank = [
+            {
+                type: "fill",
+                sentence: ["I", "_", "a student last year."],
+                options: ["was", "were"],
+                correct: "was",
+                explanation: "Use 'was' with I, he, she, it in the past"
+            },
+            {
+                type: "fill",
+                sentence: ["She", "_", "happy yesterday."],
+                options: ["was", "were"],
+                correct: "was",
+                explanation: "Use 'was' with she, he, it in the past"
+            },
+            {
+                type: "fill",
+                sentence: ["They", "_", "teachers before."],
+                options: ["was", "were"],
+                correct: "were",
+                explanation: "Use 'were' with they, we, you in the past"
+            },
+            {
+                type: "fill",
+                sentence: ["We", "_", "not ready yesterday."],
+                options: ["was", "were"],
+                correct: "were",
+                explanation: "Use 'were' with we in the past"
+            },
+            {
+                type: "fill",
+                sentence: ["He", "_", "my brother's friend."],
+                options: ["was", "were"],
+                correct: "was",
+                explanation: "Use 'was' with he in the past"
+            },
+            {
+                type: "question",
+                sentence: ["_", "you", "ready last night?"],
+                options: ["Was", "Were"],
+                correct: "Were",
+                explanation: "Use 'Were' in questions with 'you' in the past"
+            },
+            {
+                type: "fill",
+                sentence: ["The cat", "_", "sleeping all day."],
+                options: ["was", "were"],
+                correct: "was",
+                explanation: "Use 'was' with singular nouns in the past"
+            },
+            {
+                type: "fill",
+                sentence: ["You", "_", "very kind to me."],
+                options: ["was", "were"],
+                correct: "were",
+                explanation: "Use 'were' with 'you' in the past"
+            },
+            {
+                type: "question",
+                sentence: ["_", "she", "your sister before?"],
+                options: ["Was", "Were"],
+                correct: "Was",
+                explanation: "Use 'Was' in questions with 'she', 'he', 'it' in the past"
+            },
+            {
+                type: "fill",
+                sentence: ["The dogs", "_", "playing outside."],
+                options: ["was", "were"],
+                correct: "were",
+                explanation: "Use 'were' with plural nouns in the past"
+            }
+        ];
+
+        // Go Home Function
+        function goHome() {
+            // Add visual feedback
+            const homeBtn = document.querySelector('.home-button');
+            homeBtn.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                homeBtn.style.transform = '';
+                // Here you can add the actual navigation
+                // For demo purposes, we'll show an alert
+                alert('🏠 Returning to Lessons page...\n\nIn a real implementation, this would navigate back to your lesson selection page.');
+                // window.location.href = '/lessons'; // Uncomment this line for actual navigation
+            }, 150);
+        }
+
+        // Initialize game
+        function initGame() {
+            createStars();
+            createFireflies();
+            shuffleQuestions();
+            startGame();
+        }
+
+        // Create animated stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starsContainer.appendChild(star);
+            }
+
+            // Add fireflies
+            for (let i = 0; i < 15; i++) {
+                const firefly = document.createElement('div');
+                firefly.className = 'firefly';
+                firefly.style.left = Math.random() * 100 + '%';
+                firefly.style.top = Math.random() * 100 + '%';
+                firefly.style.animationDelay = Math.random() * 4 + 's';
+                starsContainer.appendChild(firefly);
+            }
+        }
+
+        // Create fireflies
+        function createFireflies() {
+            // Already included in createStars function
+        }
+
+        // Shuffle questions
+        function shuffleQuestions() {
+            questions = [...questionBank].sort(() => Math.random() - 0.5);
+        }
+
+        // Start game
+        function startGame() {
+            currentQuestion = 0;
+            score = 0;
+            timeLeft = 60;
+            
+            document.getElementById('score').textContent = score;
+            document.getElementById('questionNum').textContent = 1;
+            document.getElementById('timer').textContent = timeLeft;
+            document.getElementById('finalScreen').style.display = 'none';
+            document.querySelector('.game-area').style.display = 'block';
+            document.querySelector('.game-stats').style.display = 'flex';
+            
+            shuffleQuestions();
+            showQuestion();
+            startTimer();
+        }
+
+        // Start timer
+        function startTimer() {
+            gameTimer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        // Show current question
+        function showQuestion() {
+            const question = questions[currentQuestion];
+            const sentenceParts = document.getElementById('sentenceParts');
+            const verbOptions = document.getElementById('verbOptions');
+            const feedback = document.getElementById('feedback');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            // Clear previous content
+            sentenceParts.innerHTML = '';
+            verbOptions.innerHTML = '';
+            feedback.innerHTML = '';
+            feedback.className = 'feedback';
+            nextBtn.style.display = 'none';
+            
+            // Create sentence parts
+            question.sentence.forEach((part, index) => {
+                const element = document.createElement('div');
+                if (part === '_') {
+                    element.className = 'sentence-gap';
+                    element.textContent = '?';
+                    element.id = 'dropZone';
+                    setupDropZone(element);
+                } else {
+                    element.className = 'sentence-part';
+                    element.textContent = part;
+                }
+                sentenceParts.appendChild(element);
+            });
+            
+            // Create verb options
+            question.options.forEach(option => {
+                const button = document.createElement('button');
+                button.className = 'verb-option';
+                button.textContent = option;
+                button.draggable = true;
+                button.onclick = () => selectAnswer(option);
+                setupDragAndDrop(button);
+                verbOptions.appendChild(button);
+            });
+            
+            // Update question number
+            document.getElementById('questionNum').textContent = currentQuestion + 1;
+        }
+
+        // Setup drag and drop
+        function setupDragAndDrop(element) {
+            element.addEventListener('dragstart', (e) => {
+                e.dataTransfer.setData('text/plain', element.textContent);
+                element.classList.add('dragging');
+            });
+            
+            element.addEventListener('dragend', () => {
+                element.classList.remove('dragging');
+            });
+        }
+
+        function setupDropZone(element) {
+            element.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                element.classList.add('drag-over');
+            });
+            
+            element.addEventListener('dragleave', () => {
+                element.classList.remove('drag-over');
+            });
+            
+            element.addEventListener('drop', (e) => {
+                e.preventDefault();
+                element.classList.remove('drag-over');
+                const answer = e.dataTransfer.getData('text/plain');
+                selectAnswer(answer);
+            });
+        }
+
+        // Handle answer selection
+        function selectAnswer(answer) {
+            const question = questions[currentQuestion];
+            const feedback = document.getElementById('feedback');
+            const nextBtn = document.getElementById('nextBtn');
+            const dropZone = document.getElementById('dropZone');
+            
+            // Update drop zone
+            dropZone.textContent = answer;
+            dropZone.style.background = 'rgba(255, 235, 59, 0.4)';
+            
+            // Check answer
+            if (answer === question.correct) {
+                score++;
+                document.getElementById('score').textContent = score;
+                feedback.textContent = '🎉 Correct! ' + question.explanation;
+                feedback.className = 'feedback correct';
+                playSound('correct');
+                
+                // Highlight correct option
+                document.querySelectorAll('.verb-option').forEach(btn => {
+                    if (btn.textContent === answer) {
+                        btn.classList.add('correct');
+                    }
+                });
+            } else {
+                feedback.textContent = '❌ Try again! ' + question.explanation;
+                feedback.className = 'feedback incorrect';
+                playSound('incorrect');
+                
+                // Highlight incorrect option
+                document.querySelectorAll('.verb-option').forEach(btn => {
+                    if (btn.textContent === answer) {
+                        btn.classList.add('incorrect');
+                    }
+                });
+            }
+            
+            // Disable all options
+            document.querySelectorAll('.verb-option').forEach(btn => {
+                btn.style.pointerEvents = 'none';
+                btn.draggable = false;
+            });
+            
+            // Show next button after delay
+            setTimeout(() => {
+                nextBtn.style.display = 'inline-block';
+            }, 1500);
+        }
+
+        // Play sound effects (visual feedback for now)
+        function playSound(type) {
+            if (type === 'correct') {
+                // Create celebration animation
+                const monkeys = document.querySelectorAll('.monkey');
+                monkeys.forEach(monkey => {
+                    monkey.style.animation = 'bounce 0.5s ease 3';
+                });
+            }
+        }
+
+        // Next question
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            currentQuestion++;
+            
+            if (currentQuestion < questions.length) {
+                showQuestion();
+            } else {
+                endGame();
+            }
+        });
+
+        // End game
+        function endGame() {
+            clearInterval(gameTimer);
+            
+            const finalScreen = document.getElementById('finalScreen');
+            const finalScore = document.getElementById('finalScore');
+            const starsRating = document.getElementById('starsRating');
+            
+            // Hide game area
+            document.querySelector('.game-area').style.display = 'none';
+            document.querySelector('.game-stats').style.display = 'none';
+            
+            // Show final screen
+            finalScreen.style.display = 'block';
+            finalScore.textContent = score;
+            
+            // Calculate stars
+            let stars = '';
+            if (score >= 9) stars = '⭐⭐⭐⭐⭐';
+            else if (score >= 7) stars = '⭐⭐⭐⭐';
+            else if (score >= 5) stars = '⭐⭐⭐';
+            else if (score >= 3) stars = '⭐⭐';
+            else stars = '⭐';
+            
+            starsRating.textContent = stars;
+        }
+
+        // Initialize game when page loads
+        window.addEventListener('load', initGame);
+    </script>
+</body>
+</html>

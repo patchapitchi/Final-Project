@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verb 3 Forms</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@200;300;400;500;600;700&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #0a1a2e 0%, #16213e 30%, #1a3d5c 70%, #2d5a87 100%);
+            min-height: 100vh;
+            color: #e8f4f8;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Night Forest Background */
+        .night-forest {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 30% 100%, rgba(0,0,0,0.8) 0%, transparent 70%),
+                radial-gradient(ellipse at 70% 100%, rgba(0,0,0,0.6) 0%, transparent 70%),
+                radial-gradient(ellipse at 50% 100%, rgba(0,0,0,0.9) 0%, transparent 60%);
+            z-index: -3;
+        }
+
+        /* Stars */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            from { opacity: 0.3; }
+            to { opacity: 1; }
+        }
+
+        /* Fireflies */
+        .firefly {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, #ffeb3b 0%, #ff9800 50%, transparent 70%);
+            border-radius: 50%;
+            animation: firefly-float 8s ease-in-out infinite;
+            box-shadow: 0 0 15px #ffeb3b, 0 0 30px #ff9800;
+            z-index: 1;
+        }
+
+        @keyframes firefly-float {
+            0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.7; }
+            25% { transform: translateY(-30px) translateX(20px); opacity: 1; }
+            50% { transform: translateY(-10px) translateX(-15px); opacity: 0.8; }
+            75% { transform: translateY(-40px) translateX(10px); opacity: 0.9; }
+        }
+
+        /* Monkeys */
+        .monkey {
+            position: fixed;
+            font-size: 2rem;
+            z-index: 1;
+            animation: monkey-swing 12s ease-in-out infinite;
+        }
+
+        @keyframes monkey-swing {
+            0%, 100% { transform: translateX(0px) rotate(0deg); }
+            25% { transform: translateX(50px) rotate(10deg); }
+            50% { transform: translateX(-30px) rotate(-5deg); }
+            75% { transform: translateX(40px) rotate(8deg); }
+        }
+
+        .lesson-box {
+            background: linear-gradient(135deg, #1565c0 0%, #1976d2 50%, #42a5f5 100%);
+            color: white;
+            text-align: center;
+            padding: 2.5rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            border-radius: 25px;
+            box-shadow: 
+                0 15px 40px rgba(21, 101, 192, 0.4),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lesson-box h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-shadow: 
+                2px 2px 4px rgba(0,0,0,0.3),
+                0 0 20px rgba(255,255,255,0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .content-box {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2.5rem;
+            background: rgba(16, 35, 70, 0.9);
+            border-radius: 25px;
+            box-shadow: 
+                0 20px 50px rgba(0,0,0,0.5),
+                inset 0 1px 0 rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(66, 165, 245, 0.2);
+        }
+
+        .content-box h2 {
+            color: #64b5f6;
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 600;
+            text-shadow: 0 0 20px rgba(100, 181, 246, 0.3);
+        }
+
+        .content-box h4 {
+            color: #81c784;
+            font-size: 1.6rem;
+            margin: 1.5rem 0 1rem 0;
+            padding-left: 1.5rem;
+            border-left: 4px solid #4caf50;
+            text-shadow: 0 0 10px rgba(129, 199, 132, 0.3);
+        }
+
+        .content-box p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            color: #b3e5fc;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* Custom Table Styles */
+        .verb-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: linear-gradient(135deg, rgba(26, 61, 92, 0.6) 0%, rgba(16, 35, 70, 0.8) 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .verb-table th {
+            background: linear-gradient(135deg, #1565c0 0%, #1976d2 100%);
+            color: white;
+            padding: 1.2rem;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .verb-table td {
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(66, 165, 245, 0.2);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .verb-table tr:nth-child(even) {
+            background: rgba(33, 150, 243, 0.1);
+        }
+
+        .verb-table tr:hover {
+            background: rgba(66, 165, 245, 0.2);
+            transform: scale(1.02);
+        }
+
+        .v1 { color: #81c784; font-weight: 600; }
+        .v2 { color: #ffb74d; font-weight: 600; }
+        .v3 { color: #f06292; font-weight: 600; }
+        .thai { color: #64b5f6; font-weight: 500; font-style: italic; }
+
+        .category-header {
+            background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+        }
+
+        .btn-game {
+            display: inline-block;
+            margin: 2rem auto 1rem auto;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #e1f5fe;
+            background: linear-gradient(135deg, #1e88e5 0%, #42a5f5 100%);
+            border: 2px solid rgba(66, 165, 245, 0.4);
+            border-radius: 15px;
+            box-shadow: 
+                0 8px 25px rgba(66, 165, 245, 0.3),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 8px rgba(255,255,255,0.1);
+            text-decoration: none;
+        }
+
+        .btn-game:hover {
+            background: linear-gradient(135deg, #42a5f5 0%, #64b5f6 100%);
+            transform: translateY(-3px);
+            box-shadow: 
+                0 12px 30px rgba(66, 165, 245, 0.5),
+                inset 0 1px 0 rgba(255,255,255,0.15);
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .lesson-box h1 {
+                font-size: 2.5rem;
+            }
+            
+            .content-box {
+                margin: 1rem;
+                padding: 2rem;
+            }
+            
+            .content-box h2 {
+                font-size: 2.2rem;
+            }
+
+            .verb-table {
+                font-size: 0.9rem;
+            }
+
+            .verb-table th {
+                padding: 0.8rem;
+                font-size: 1.1rem;
+            }
+
+            .verb-table td {
+                padding: 0.8rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="night-forest"></div>
+    
+    <!-- Stars -->
+    <div class="stars"></div>
+    
+    <!-- Fireflies -->
+    <div class="firefly" style="top: 15%; left: 20%; animation-delay: 0s;"></div>
+    <div class="firefly" style="top: 25%; right: 25%; animation-delay: 2s;"></div>
+    <div class="firefly" style="top: 40%; left: 10%; animation-delay: 4s;"></div>
+    <div class="firefly" style="top: 60%; right: 15%; animation-delay: 1s;"></div>
+    <div class="firefly" style="top: 75%; left: 30%; animation-delay: 3s;"></div>
+    <div class="firefly" style="top: 35%; right: 40%; animation-delay: 5s;"></div>
+    <div class="firefly" style="top: 80%; right: 30%; animation-delay: 2.5s;"></div>
+    <div class="firefly" style="top: 50%; left: 45%; animation-delay: 6s;"></div>
+
+    <!-- Monkeys -->
+    <div class="monkey" style="top: 10%; left: 5%; animation-delay: 0s;">🐒</div>
+    <div class="monkey" style="top: 20%; right: 8%; animation-delay: 4s;">🐵</div>
+    <div class="monkey" style="top: 70%; left: 3%; animation-delay: 8s;">🐒</div>
+    <div class="monkey" style="top: 85%; right: 5%; animation-delay: 2s;">🐵</div>
+
+    <div class="lesson-box">
+        <h1>VERB 3 FORMS</h1>
+    </div>
+    
+    <div class="content-box">
+        <h2>รูปแบบของกริยา 3 ช่อง พร้อมคำแปลภาษาไทย</h2>
+        <p>กริยาในภาษาอังกฤษมี 3 รูปแบบหลัก คือ V1 (Present), V2 (Past), V3 (Past Participle)</p>
+
+        <h4>🌟 กริยาที่ใช้บ่อย (Common Verbs)</h4>
+        <table class="verb-table">
+            <thead>
+                <tr>
+                    <th>V1 (Present)</th>
+                    <th>V2 (Past)</th>
+                    <th>V3 (Past Participle)</th>
+                    <th>ความหมาย</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="category-header">
+                    <td colspan="4">กริยาไม่ปกติ (Irregular Verbs)</td>
+                </tr>
+                <tr>
+                    <td class="v1">be</td>
+                    <td class="v2">was/were</td>
+                    <td class="v3">been</td>
+                    <td class="thai">เป็น, อยู่, คือ</td>
+                </tr>
+                <tr>
+                    <td class="v1">have</td>
+                    <td class="v2">had</td>
+                    <td class="v3">had</td>
+                    <td class="thai">มี</td>
+                </tr>
+                <tr>
+                    <td class="v1">do</td>
+                    <td class="v2">did</td>
+                    <td class="v3">done</td>
+                    <td class="thai">ทำ</td>
+                </tr>
+                <tr>
+                    <td class="v1">go</td>
+                    <td class="v2">went</td>
+                    <td class="v3">gone</td>
+                    <td class="thai">ไป</td>
+                </tr>
+                <tr>
+                    <td class="v1">come</td>
+                    <td class="v2">came</td>
+                    <td class="v3">come</td>
+                    <td class="thai">มา</td>
+                </tr>
+                <tr>
+                    <td class="v1">see</td>
+                    <td class="v2">saw</td>
+                    <td class="v3">seen</td>
+                    <td class="thai">เห็น</td>
+                </tr>
+                <tr>
+                    <td class="v1">get</td>
+                    <td class="v2">got</td>
+                    <td class="v3">gotten/got</td>
+                    <td class="thai">ได้รับ</td>
+                </tr>
+                <tr>
+                    <td class="v1">make</td>
+                    <td class="v2">made</td>
+                    <td class="v3">made</td>
+                    <td class="thai">ทำ, สร้าง</td>
+                </tr>
+                <tr>
+                    <td class="v1">take</td>
+                    <td class="v2">took</td>
+                    <td class="v3">taken</td>
+                    <td class="thai">เอา, ใช้เวลา</td>
+                </tr>
+                <tr>
+                    <td class="v1">give</td>
+                    <td class="v2">gave</td>
+                    <td class="v3">given</td>
+                    <td class="thai">ให้</td>
+                </tr>
+                <tr>
+                    <td class="v1">know</td>
+                    <td class="v2">knew</td>
+                    <td class="v3">known</td>
+                    <td class="thai">รู้</td>
+                </tr>
+                <tr>
+                    <td class="v1">think</td>
+                    <td class="v2">thought</td>
+                    <td class="v3">thought</td>
+                    <td class="thai">คิด</td>
+                </tr>
+                <tr>
+                    <td class="v1">say</td>
+                    <td class="v2">said</td>
+                    <td class="v3">said</td>
+                    <td class="thai">พูด</td>
+                </tr>
+                <tr>
+                    <td class="v1">tell</td>
+                    <td class="v2">told</td>
+                    <td class="v3">told</td>
+                    <td class="thai">บอก</td>
+                </tr>
+                <tr>
+                    <td class="v1">find</td>
+                    <td class="v2">found</td>
+                    <td class="v3">found</td>
+                    <td class="thai">หา, พบ</td>
+                </tr>
+                <tr>
+                    <td class="v1">write</td>
+                    <td class="v2">wrote</td>
+                    <td class="v3">written</td>
+                    <td class="thai">เขียน</td>
+                </tr>
+                <tr>
+                    <td class="v1">read</td>
+                    <td class="v2">read</td>
+                    <td class="v3">read</td>
+                    <td class="thai">อ่าน</td>
+                </tr>
+                <tr>
+                    <td class="v1">eat</td>
+                    <td class="v2">ate</td>
+                    <td class="v3">eaten</td>
+                    <td class="thai">กิน</td>
+                </tr>
+                <tr>
+                    <td class="v1">drink</td>
+                    <td class="v2">drank</td>
+                    <td class="v3">drunk</td>
+                    <td class="thai">ดื่ม</td>
+                </tr>
+                <tr>
+                    <td class="v1">buy</td>
+                    <td class="v2">bought</td>
+                    <td class="v3">bought</td>
+                    <td class="thai">ซื้อ</td>
+                </tr>
+                <tr>
+                    <td class="v1">run</td>
+                    <td class="v2">ran</td>
+                    <td class="v3">run</td>
+                    <td class="thai">วิ่ง</td>
+                </tr>
+                <tr>
+                    <td class="v1">swim</td>
+                    <td class="v2">swam</td>
+                    <td class="v3">swum</td>
+                    <td class="thai">ว่ายน้ำ</td>
+                </tr>
+                <tr>
+                    <td class="v1">fly</td>
+                    <td class="v2">flew</td>
+                    <td class="v3">flown</td>
+                    <td class="thai">บิน</td>
+                </tr>
+                <tr>
+                    <td class="v1">drive</td>
+                    <td class="v2">drove</td>
+                    <td class="v3">driven</td>
+                    <td class="thai">ขับ</td>
+                </tr>
+                <tr>
+                    <td class="v1">speak</td>
+                    <td class="v2">spoke</td>
+                    <td class="v3">spoken</td>
+                    <td class="thai">พูด</td>
+                </tr>
+                <tr>
+                    <td class="v1">break</td>
+                    <td class="v2">broke</td>
+                    <td class="v3">broken</td>
+                    <td class="thai">หัก, แตก</td>
+                </tr>
+                <tr class="category-header">
+                    <td colspan="4">กริยาปกติ (Regular Verbs)</td>
+                </tr>
+                <tr>
+                    <td class="v1">work</td>
+                    <td class="v2">worked</td>
+                    <td class="v3">worked</td>
+                    <td class="thai">ทำงาน</td>
+                </tr>
+                <tr>
+                    <td class="v1">play</td>
+                    <td class="v2">played</td>
+                    <td class="v3">played</td>
+                    <td class="thai">เล่น</td>
+                </tr>
+                <tr>
+                    <td class="v1">study</td>
+                    <td class="v2">studied</td>
+                    <td class="v3">studied</td>
+                    <td class="thai">เรียน</td>
+                </tr>
+                <tr>
+                    <td class="v1">walk</td>
+                    <td class="v2">walked</td>
+                    <td class="v3">walked</td>
+                    <td class="thai">เดิน</td>
+                </tr>
+                <tr>
+                    <td class="v1">talk</td>
+                    <td class="v2">talked</td>
+                    <td class="v3">talked</td>
+                    <td class="thai">พูดคุย</td>
+                </tr>
+                <tr>
+                    <td class="v1">listen</td>
+                    <td class="v2">listened</td>
+                    <td class="v3">listened</td>
+                    <td class="thai">ฟัง</td>
+                </tr>
+                <tr>
+                    <td class="v1">watch</td>
+                    <td class="v2">watched</td>
+                    <td class="v3">watched</td>
+                    <td class="thai">ดู</td>
+                </tr>
+                <tr>
+                    <td class="v1">cook</td>
+                    <td class="v2">cooked</td>
+                    <td class="v3">cooked</td>
+                    <td class="thai">ทำอาหาร</td>
+                </tr>
+                <tr>
+                    <td class="v1">clean</td>
+                    <td class="v2">cleaned</td>
+                    <td class="v3">cleaned</td>
+                    <td class="thai">ทำความสะอาด</td>
+                </tr>
+                <tr>
+                    <td class="v1">help</td>
+                    <td class="v2">helped</td>
+                    <td class="v3">helped</td>
+                    <td class="thai">ช่วย</td>
+                </tr>
+                <tr>
+                    <td class="v1">like</td>
+                    <td class="v2">liked</td>
+                    <td class="v3">liked</td>
+                    <td class="thai">ชอบ</td>
+                </tr>
+                <tr>
+                    <td class="v1">love</td>
+                    <td class="v2">loved</td>
+                    <td class="v3">loved</td>
+                    <td class="thai">รัก</td>
+                </tr>
+                <tr>
+                    <td class="v1">visit</td>
+                    <td class="v2">visited</td>
+                    <td class="v3">visited</td>
+                    <td class="thai">เยี่ยม</td>
+                </tr>
+                <tr>
+                    <td class="v1">call</td>
+                    <td class="v2">called</td>
+                    <td class="v3">called</td>
+                    <td class="thai">โทร</td>
+                </tr>
+                <tr>
+                    <td class="v1">open</td>
+                    <td class="v2">opened</td>
+                    <td class="v3">opened</td>
+                    <td class="thai">เปิด</td>
+                </tr>
+                <tr>
+                    <td class="v1">close</td>
+                    <td class="v2">closed</td>
+                    <td class="v3">closed</td>
+                    <td class="thai">ปิด</td>
+                </tr>
+                <tr>
+                    <td class="v1">start</td>
+                    <td class="v2">started</td>
+                    <td class="v3">started</td>
+                    <td class="thai">เริ่ม</td>
+                </tr>
+                <tr>
+                    <td class="v1">finish</td>
+                    <td class="v2">finished</td>
+                    <td class="v3">finished</td>
+                    <td class="thai">จบ</td>
+                </tr>
+                <tr>
+                    <td class="v1">learn</td>
+                    <td class="v2">learned</td>
+                    <td class="v3">learned</td>
+                    <td class="thai">เรียนรู้</td>
+                </tr>
+                <tr>
+                    <td class="v1">teach</td>
+                    <td class="v2">taught</td>
+                    <td class="v3">taught</td>
+                    <td class="thai">สอน</td>
+                </tr>
+                <tr>
+                    <td class="v1">meet</td>
+                    <td class="v2">met</td>
+                    <td class="v3">met</td>
+                    <td class="thai">พบ, เจอ</td>
+                </tr>
+                <tr>
+                    <td class="v1">feel</td>
+                    <td class="v2">felt</td>
+                    <td class="v3">felt</td>
+                    <td class="thai">รู้สึก</td>
+                </tr>
+                <tr>
+                    <td class="v1">leave</td>
+                    <td class="v2">left</td>
+                    <td class="v3">left</td>
+                    <td class="thai">ออกไป, จากไป</td>
+                </tr>
+                <tr>
+                    <td class="v1">hear</td>
+                    <td class="v2">heard</td>
+                    <td class="v3">heard</td>
+                    <td class="thai">ได้ยิน</td>
+                </tr>
+                <tr>
+                    <td class="v1">put</td>
+                    <td class="v2">put</td>
+                    <td class="v3">put</td>
+                    <td class="thai">วาง, ใส่</td>
+                </tr>
+                <tr>
+                    <td class="v1">cut</td>
+                    <td class="v2">cut</td>
+                    <td class="v3">cut</td>
+                    <td class="thai">ตัด</td>
+                </tr>
+                <tr>
+                    <td class="v1">hit</td>
+                    <td class="v2">hit</td>
+                    <td class="v3">hit</td>
+                    <td class="thai">ตี, โดน</td>
+                </tr>
+                <tr>
+                    <td class="v1">let</td>
+                    <td class="v2">let</td>
+                    <td class="v3">let</td>
+                    <td class="thai">ปล่อย, ให้</td>
+                </tr>
+                <tr>
+                    <td class="v1">set</td>
+                    <td class="v2">set</td>
+                    <td class="v3">set</td>
+                    <td class="thai">ตั้ง, วาง</td>
+                </tr>
+                <tr>
+                    <td class="v1">sit</td>
+                    <td class="v2">sat</td>
+                    <td class="v3">sat</td>
+                    <td class="thai">นั่ง</td>
+                </tr>
+                <tr>
+                    <td class="v1">stand</td>
+                    <td class="v2">stood</td>
+                    <td class="v3">stood</td>
+                    <td class="thai">ยืน</td>
+                </tr>
+                <tr>
+                    <td class="v1">sleep</td>
+                    <td class="v2">slept</td>
+                    <td class="v3">slept</td>
+                    <td class="thai">นอน</td>
+                </tr>
+                <tr>
+                    <td class="v1">wake</td>
+                    <td class="v2">woke</td>
+                    <td class="v3">woken</td>
+                    <td class="thai">ตื่น</td>
+                </tr>
+                <tr>
+                    <td class="v1">wear</td>
+                    <td class="v2">wore</td>
+                    <td class="v3">worn</td>
+                    <td class="thai">สวม, ใส่</td>
+                </tr>
+                <tr>
+                    <td class="v1">win</td>
+                    <td class="v2">won</td>
+                    <td class="v3">won</td>
+                    <td class="thai">ชนะ</td>
+                </tr>
+                <tr>
+                    <td class="v1">lose</td>
+                    <td class="v2">lost</td>
+                    <td class="v3">lost</td>
+                    <td class="thai">แพ้, หาย</td>
+                </tr>
+                <tr>
+                    <td class="v1">keep</td>
+                    <td class="v2">kept</td>
+                    <td class="v3">kept</td>
+                    <td class="thai">เก็บ, รักษา</td>
+                </tr>
+                <tr>
+                    <td class="v1">send</td>
+                    <td class="v2">sent</td>
+                    <td class="v3">sent</td>
+                    <td class="thai">ส่ง</td>
+                </tr>
+                <tr>
+                    <td class="v1">build</td>
+                    <td class="v2">built</td>
+                    <td class="v3">built</td>
+                    <td class="thai">สร้าง</td>
+                </tr>
+                <tr>
+                    <td class="v1">grow</td>
+                    <td class="v2">grew</td>
+                    <td class="v3">grown</td>
+                    <td class="thai">เติบโต</td>
+                </tr>
+                <tr>
+                    <td class="v1">draw</td>
+                    <td class="v2">drew</td>
+                    <td class="v3">drawn</td>
+                    <td class="thai">วาด</td>
+                </tr>
+                <tr>
+                    <td class="v1">throw</td>
+                    <td class="v2">threw</td>
+                    <td class="v3">thrown</td>
+                    <td class="thai">โยน</td>
+                </tr>
+                <tr>
+                    <td class="v1">catch</td>
+                    <td class="v2">caught</td>
+                    <td class="v3">caught</td>
+                    <td class="thai">จับ</td>
+                </tr>
+                <tr>
+                    <td class="v1">choose</td>
+                    <td class="v2">chose</td>
+                    <td class="v3">chosen</td>
+                    <td class="thai">เลือก</td>
+                </tr>
+                <tr>
+                    <td class="v1">forget</td>
+                    <td class="v2">forgot</td>
+                    <td class="v3">forgotten</td>
+                    <td class="thai">ลืม</td>
+                </tr>
+                <tr>
+                    <td class="v1">begin</td>
+                    <td class="v2">began</td>
+                    <td class="v3">begun</td>
+                    <td class="thai">เริ่มต้น</td>
+                </tr>
+                <tr>
+                    <td class="v1">sing</td>
+                    <td class="v2">sang</td>
+                    <td class="v3">sung</td>
+                    <td class="thai">ร้องเพลง</td>
+                </tr>
+                <tr>
+                    <td class="v1">ring</td>
+                    <td class="v2">rang</td>
+                    <td class="v3">rung</td>
+                    <td class="thai">ดัง (กริ่ง)</td>
+                </tr>
+                <tr>
+                    <td class="v1">bring</td>
+                    <td class="v2">brought</td>
+                    <td class="v3">brought</td>
+                    <td class="thai">นำมา</td>
+                </tr>
+                <tr>
+                    <td class="v1">fall</td>
+                    <td class="v2">fell</td>
+                    <td class="v3">fallen</td>
+                    <td class="thai">ตก, ล้ม</td>
+                </tr>
+                <tr>
+                    <td class="v1">rise</td>
+                    <td class="v2">rose</td>
+                    <td class="v3">risen</td>
+                    <td class="thai">ขึ้น</td>
+                </tr>
+                <tr>
+                    <td class="v1">lie</td>
+                    <td class="v2">lay</td>
+                    <td class="v3">lain</td>
+                    <td class="thai">นอน, อยู่</td>
+                </tr>
+                <tr>
+                    <td class="v1">lay</td>
+                    <td class="v2">laid</td>
+                    <td class="v3">laid</td>
+                    <td class="thai">วาง</td>
+                </tr>
+                <tr>
+                    <td class="v1">hold</td>
+                    <td class="v2">held</td>
+                    <td class="v3">held</td>
+                    <td class="thai">ถือ, จับ</td>
+                </tr>
+                <tr>
+                    <td class="v1">sell</td>
+                    <td class="v2">sold</td>
+                    <td class="v3">sold</td>
+                    <td class="thai">ขาย</td>
+                </tr>
+                <tr>
+                    <td class="v1">pay</td>
+                    <td class="v2">paid</td>
+                    <td class="v3">paid</td>
+                    <td class="thai">จ่าย</td>
+                </tr>
+                <tr>
+                    <td class="v1">spend</td>
+                    <td class="v2">spent</td>
+                    <td class="v3">spent</td>
+                    <td class="thai">ใช้จ่าย</td>
+                </tr>
+                <tr>
+                    <td class="v1">lend</td>
+                    <td class="v2">lent</td>
+                    <td class="v3">lent</td>
+                    <td class="thai">ให้ยืม</td>
+                </tr>
+                <tr>
+                    <td class="v1">borrow</td>
+                    <td class="v2">borrowed</td>
+                    <td class="v3">borrowed</td>
+                    <td class="thai">ยืม</td>
+                </tr>
+                <tr>
+                    <td class="v1">show</td>
+                    <td class="v2">showed</td>
+                    <td class="v3">shown/showed</td>
+                    <td class="thai">แสดง</td>
+                </tr>
+                <tr>
+                    <td class="v1">hide</td>
+                    <td class="v2">hid</td>
+                    <td class="v3">hidden</td>
+                    <td class="thai">ซ่อน</td>
+                </tr>
+                <tr>
+                    <td class="v1">understand</td>
+                    <td class="v2">understood</td>
+                    <td class="v3">understood</td>
+                    <td class="thai">เข้าใจ</td>
+                </tr>
+                <tr>
+                    <td class="v1">mean</td>
+                    <td class="v2">meant</td>
+                    <td class="v3">meant</td>
+                    <td class="thai">หมายถึง</td>
+                </tr>
+                <tr>
+                    <td class="v1">become</td>
+                    <td class="v2">became</td>
+                    <td class="v3">become</td>
+                    <td class="thai">กลายเป็น</td>
+                </tr>
+                <tr>
+                    <td class="v1">turn</td>
+                    <td class="v2">turned</td>
+                    <td class="v3">turned</td>
+                    <td class="thai">หัน, เลี้ยว</td>
+                </tr>
+                <tr>
+                    <td class="v1">return</td>
+                    <td class="v2">returned</td>
+                    <td class="v3">returned</td>
+                    <td class="thai">กลับ</td>
+                </tr>
+                <tr>
+                    <td class="v1">move</td>
+                    <td class="v2">moved</td>
+                    <td class="v3">moved</td>
+                    <td class="thai">เคลื่อนไหว</td>
+                </tr>
+                <tr>
+                    <td class="v1">stop</td>
+                    <td class="v2">stopped</td>
+                    <td class="v3">stopped</td>
+                    <td class="thai">หยุด</td>
+                </tr>
+                <tr>
+                    <td class="v1">wait</td>
+                    <td class="v2">waited</td>
+                    <td class="v3">waited</td>
+                    <td class="thai">รอ</td>
+                </tr>
+                <tr>
+                    <td class="v1">arrive</td>
+                    <td class="v2">arrived</td>
+                    <td class="v3">arrived</td>
+                    <td class="thai">มาถึง</td>
+                </tr>
+                <tr>
+                    <td class="v1">happen</td>
+                    <td class="v2">happened</td>
+                    <td class="v3">happened</td>
+                    <td class="thai">เกิดขึ้น</td>
+                </tr>
+                <tr>
+                    <td class="v1">change</td>
+                    <td class="v2">changed</td>
+                    <td class="v3">changed</td>
+                    <td class="thai">เปลี่ยน</td>
+                </tr>
+                <tr>
+                    <td class="v1">try</td>
+                    <td class="v2">tried</td>
+                    <td class="v3">tried</td>
+                    <td class="thai">พยายาม</td>
+                </tr>
+                <tr>
+                    <td class="v1">use</td>
+                    <td class="v2">used</td>
+                    <td class="v3">used</td>
+                    <td class="thai">ใช้</td>
+                </tr>
+                <tr>
+                    <td class="v1">need</td>
+                    <td class="v2">needed</td>
+                    <td class="v3">needed</td>
+                    <td class="thai">ต้องการ</td>
+                </tr>
+                <tr>
+                    <td class="v1">want</td>
+                    <td class="v2">wanted</td>
+                    <td class="v3">wanted</td>
+                    <td class="thai">อยาก</td>
+                </tr>
+                <tr>
+                    <td class="v1">ask</td>
+                    <td class="v2">asked</td>
+                    <td class="v3">asked</td>
+                    <td class="thai">ถาม</td>
+                </tr>
+                <tr>
+                    <td class="v1">answer</td>
+                    <td class="v2">answered</td>
+                    <td class="v3">answered</td>
+                    <td class="thai">ตอบ</td>
+                </tr>
+                <tr>
+                    <td class="v1">look</td>
+                    <td class="v2">looked</td>
+                    <td class="v3">looked</td>
+                    <td class="thai">ดู, มอง</td>
+                </tr>
+                <tr>
+                    <td class="v1">seem</td>
+                    <td class="v2">seemed</td>
+                    <td class="v3">seemed</td>
+                    <td class="thai">ดูเหมือน</td>
+                </tr>
+                <tr>
+                    <td class="v1">appear</td>
+                    <td class="v2">appeared</td>
+                    <td class="v3">appeared</td>
+                    <td class="thai">ปรากฏ</td>
+                </tr>
+                <tr>
+                    <td class="v1">disappear</td>
+                    <td class="v2">disappeared</td>
+                    <td class="v3">disappeared</td>
+                    <td class="thai">หายไป</td>
+                </tr>
+                <tr>
+                    <td class="v1">remember</td>
+                    <td class="v2">remembered</td>
+                    <td class="v3">remembered</td>
+                    <td class="thai">จำได้</td>
+                </tr>
+                <tr>
+                    <td class="v1">smile</td>
+                    <td class="v2">smiled</td>
+                    <td class="v3">smiled</td>
+                    <td class="thai">ยิ้ม</td>
+                </tr>
+                <tr>
+                    <td class="v1">laugh</td>
+                    <td class="v2">laughed</td>
+                    <td class="v3">laughed</td>
+                    <td class="thai">หัวเราะ</td>
+                </tr>
+                <tr>
+                    <td class="v1">cry</td>
+                    <td class="v2">cried</td>
+                    <td class="v3">cried</td>
+                    <td class="thai">ร้องไห้</td>
+                </tr>
+                <tr>
+                    <td class="v1">dance</td>
+                    <td class="v2">danced</td>
+                    <td class="v3">danced</td>
+                    <td class="thai">เต้นรำ</td>
+                </tr>
+                <tr>
+                    <td class="v1">jump</td>
+                    <td class="v2">jumped</td>
+                    <td class="v3">jumped</td>
+                    <td class="thai">กระโดด</td>
+                </tr>
+                <tr>
+                    <td class="v1">climb</td>
+                    <td class="v2">climbed</td>
+                    <td class="v3">climbed</td>
+                    <td class="thai">ปีน</td>
+                </tr>
+                <tr>
+                    <td class="v1">travel</td>
+                    <td class="v2">traveled</td>
+                    <td class="v3">traveled</td>
+                    <td class="thai">เดินทาง</td>
+                </tr>
+                <tr>
+                    <td class="v1">join</td>
+                    <td class="v2">joined</td>
+                    <td class="v3">joined</td>
+                    <td class="thai">เข้าร่วม</td>
+                </tr>
+                <tr>
+                    <td class="v1">create</td>
+                    <td class="v2">created</td>
+                    <td class="v3">created</td>
+                    <td class="thai">สร้าง</td>
+                </tr>
+                <tr>
+                    <td class="v1">destroy</td>
+                    <td class="v2">destroyed</td>
+                    <td class="v3">destroyed</td>
+                    <td class="thai">ทำลาย</td>
+                </tr>
+                <tr>
+                    <td class="v1">plan</td>
+                    <td class="v2">planned</td>
+                    <td class="v3">planned</td>
+                    <td class="thai">วางแผน</td>
+                </tr>
+                <tr>
+                    <td class="v1">hope</td>
+                    <td class="v2">hoped</td>
+                    <td class="v3">hoped</td>
+                    <td class="thai">หวัง</td>
+                </tr>
+                <tr>
+                    <td class="v1">believe</td>
+                    <td class="v2">believed</td>
+                    <td class="v3">believed</td>
+                    <td class="thai">เชื่อ</td>
+                </tr>
+                <tr>
+                    <td class="v1">agree</td>
+                    <td class="v2">agreed</td>
+                    <td class="v3">agreed</td>
+                    <td class="thai">เห็นด้วย</td>
+                </tr>
+                <tr>
+                    <td class="v1">decide</td>
+                    <td class="v2">decided</td>
+                    <td class="v3">decided</td>
+                    <td class="thai">ตัดสินใจ</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="text-align: center;">
+            <a href="lession.html" class="btn-game">back to lession</a>
+        </div>
+    </div>
+
+    <script>
+        // Create stars dynamically
+        function createStars() {
+            const starsContainer = document.querySelector('.stars');
+            const numberOfStars = 100;
+            
+            for (let i = 0; i < numberOfStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                star.style.animationDuration = (Math.random() * 3 + 1) + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Initialize stars when page loads
+        window.addEventListener('load', createStars);
+
+        // Add mouse interaction with fireflies
+        document.addEventListener('mousemove', function(e) {
+            const fireflies = document.querySelectorAll('.firefly');
+            fireflies.forEach(firefly => {
+                const rect = firefly.getBoundingClientRect();
+                const distance = Math.sqrt(
+                    Math.pow(e.clientX - rect.left, 2) + 
+                    Math.pow(e.clientY - rect.top, 2)
+                );
+                
+                if (distance < 100) {
+                    firefly.style.transform = 'scale(1.2)';
+                    firefly.style.boxShadow = '0 0 25px #ffeb3b, 0 0 50px #ff9800';
+                } else {
+                    firefly.style.transform = 'scale(1)';
+                    firefly.style.boxShadow = '0 0 15px #ffeb3b, 0 0 30px #ff9800';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

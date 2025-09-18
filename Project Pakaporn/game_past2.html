@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Past Simple Vocabulary Quiz</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #0a1a2e 0%, #16213e 30%, #1a3d5c 70%, #2d5a87 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Enhanced Animated Background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        .star.small {
+            width: 2px;
+            height: 2px;
+        }
+
+        .star.medium {
+            width: 3px;
+            height: 3px;
+        }
+
+        .star.large {
+            width: 4px;
+            height: 4px;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .firefly {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #ffeb3b;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #ffeb3b;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.7; }
+            25% { transform: translateY(-30px) translateX(20px); opacity: 1; }
+            50% { transform: translateY(-15px) translateX(-25px); opacity: 0.8; }
+            75% { transform: translateY(-40px) translateX(10px); opacity: 0.9; }
+        }
+
+        /* Game Container */
+        .game-container {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .game-title {
+            text-align: center;
+            color: #fff;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .game-subtitle {
+            text-align: center;
+            color: #b8d4f0;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .game-subtitle-thai {
+            text-align: center;
+            color: #ffeb3b;
+            font-size: 1rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .question-container {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .question-number {
+            color: #ffeb3b;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .picture-container {
+            margin: 20px 0;
+            font-size: 8rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .sentence {
+            color: #fff;
+            font-size: 1.5rem;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .blank {
+            display: inline-block;
+            min-width: 120px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px dashed #ffeb3b;
+            border-radius: 8px;
+            margin: 0 10px;
+            vertical-align: middle;
+            line-height: 36px;
+            text-align: center;
+            color: #ffeb3b;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .option-btn {
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .option-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, #764ba2 0%, #667eea 100%);
+        }
+
+        .option-btn.correct {
+            background: linear-gradient(45deg, #56ab2f 0%, #a8e6cf 100%);
+            animation: pulse 0.6s;
+        }
+
+        .option-btn.wrong {
+            background: linear-gradient(45deg, #e74c3c 0%, #c0392b 100%);
+            animation: shake 0.6s;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .result-container {
+            text-align: center;
+            color: #fff;
+            display: none;
+        }
+
+        .result-container.show {
+            display: block;
+        }
+
+        .final-score {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 20px 0;
+            background: linear-gradient(45deg, #ff6b6b, #feca57, #48cae4, #a8e6cf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbow 2s infinite;
+        }
+
+        @keyframes rainbow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .game-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .restart-btn {
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .restart-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .restart-btn:hover::before {
+            left: 100%;
+        }
+
+        .next-game-btn {
+            background: linear-gradient(45deg, #ff6b6b 0%, #feca57 100%);
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .next-game-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+            background: linear-gradient(45deg, #feca57 0%, #ff6b6b 100%);
+        }
+
+        .next-game-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .next-game-btn:hover::before {
+            left: 100%;
+        }
+
+        .auto-next-info {
+            background: rgba(255, 235, 59, 0.1);
+            border: 1px solid rgba(255, 235, 59, 0.3);
+            border-radius: 10px;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+            color: #ffeb3b;
+            font-size: 0.9rem;
+            text-align: center;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 10px rgba(255, 235, 59, 0.3); }
+            100% { box-shadow: 0 0 20px rgba(255, 235, 59, 0.5); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .game-container {
+                margin: 0 10px;
+                padding: 20px;
+            }
+            
+            .game-title {
+                font-size: 2rem;
+            }
+            
+            .picture-container {
+                font-size: 6rem;
+            }
+            
+            .sentence {
+                font-size: 1.3rem;
+            }
+
+            .game-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .restart-btn, .next-game-btn {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Game Container -->
+    <div class="game-container">
+        <h1 class="game-title">🕰️ Past Simple Vocabulary Quiz 🕰️</h1>
+        <p class="game-subtitle">Complete the sentences with the correct Past Simple form</p>
+        <p class="game-subtitle-thai">เติมประโยคด้วยคำกริยาในรูป Past Simple ที่ถูกต้อง</p>
+        
+        <div class="auto-next-info">
+            ⚡ Auto-advance to next question after answering / ไปข้อต่อไปอัตโนมัติหลังตอบ ⚡
+        </div>
+
+        <div class="score-board">
+            <div>Question: <span id="current-question">1</span> / <span id="total-questions">10</span></div>
+            <div>Score: <span id="score">0</span></div>
+        </div>
+
+        <div class="question-container" id="question-container">
+            <div class="question-number" id="question-number">Question 1</div>
+            <div class="picture-container" id="picture"></div>
+            <div class="sentence" id="sentence"></div>
+            <div class="options" id="options"></div>
+        </div>
+
+        <div class="result-container" id="result-container">
+            <h2>🎉 Quiz Complete! 🎉</h2>
+            <p>🎊 เก่งมาก! เสร็จแล้ว! 🎊</p>
+            <div class="final-score" id="final-score"></div>
+            <p id="result-message"></p>
+            <div class="game-buttons">
+                <button class="restart-btn" onclick="restartGame()">
+                    🔄 Play Again<br><small>เล่นอีกครั้ง</small>
+                </button>
+               <button class="restart-btn" onclick="location.href='lession.html'">
+                    <span>Back Home</span>
+
+                </button>
+                 <button class="restart-btn" onclick="location.href='pt.html'">
+                    <span>Back to lession</span>
+                    
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game data - Past Simple verbs
+        const questions = [
+            {
+                picture: "🍳",
+                sentence: "Yesterday, my mother ___ breakfast for the family.",
+                options: ["cook", "cooked", "cooking"],
+                correct: 1,
+                thai: "เมื่อวานแม่ทำอาหารเช้าให้ครอบครัว"
+            },
+            {
+                picture: "📖",
+                sentence: "Last night, I ___ a very interesting book.",
+                options: ["read", "reads", "reading"],
+                correct: 0,
+                thai: "เมื่อคืนฉันอ่านหนังสือที่น่าสนใจมาก"
+            },
+            {
+                picture: "🏃‍♂️",
+                sentence: "This morning, he ___ in the park for 30 minutes.",
+                options: ["run", "ran", "running"],
+                correct: 1,
+                thai: "เช้านี้เขาวิ่งในสวนสาธารณะ 30 นาที"
+            },
+            {
+                picture: "🎬",
+                sentence: "We ___ a comedy movie last weekend.",
+                options: ["watched", "watch", "watching"],
+                correct: 0,
+                thai: "เราดูหนังตลกเมื่อสุดสัปดาห์ที่แล้ว"
+            },
+            {
+                picture: "✍️",
+                sentence: "She ___ a letter to her grandmother yesterday.",
+                options: ["write", "wrote", "written"],
+                correct: 1,
+                thai: "เธอเขียนจดหมายถึงยายเมื่อวาน"
+            },
+            {
+                picture: "🛒",
+                sentence: "They ___ groceries at the supermarket yesterday.",
+                options: ["bought", "buy", "buying"],
+                correct: 0,
+                thai: "พวกเขาซื้อของชำที่ซุปเปอร์มาร์เก็ตเมื่อวาน"
+            },
+            {
+                picture: "💤",
+                sentence: "The baby ___ peacefully all night long.",
+                options: ["sleep", "slept", "sleeping"],
+                correct: 1,
+                thai: "ทารกนอนหลับสบายตลอดทั้งคืน"
+            },
+            {
+                picture: "🚗",
+                sentence: "My father ___ to work by car this morning.",
+                options: ["go", "went", "going"],
+                correct: 1,
+                thai: "พ่อขับรถไปทำงานเช้านี้"
+            },
+            {
+                picture: "🎵",
+                sentence: "The children ___ happy songs in class yesterday.",
+                options: ["sang", "sing", "singing"],
+                correct: 0,
+                thai: "เด็กๆ ร้องเพลงสนุกในชั้นเรียนเมื่อวาน"
+            },
+            {
+                picture: "🧹",
+                sentence: "I ___ my room before going to bed last night.",
+                options: ["clean", "cleaned", "cleaning"],
+                correct: 1,
+                thai: "ฉันทำความสะอาดห้องก่อนเข้านอนเมื่อคืน"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        // Initialize stars and fireflies
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            
+            // Create stars
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = `star ${['small', 'medium', 'large'][Math.floor(Math.random() * 3)]}`;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starsContainer.appendChild(star);
+            }
+
+            // Create fireflies
+            for (let i = 0; i < 15; i++) {
+                const firefly = document.createElement('div');
+                firefly.className = 'firefly';
+                firefly.style.left = Math.random() * 100 + '%';
+                firefly.style.top = Math.random() * 100 + '%';
+                firefly.style.animationDelay = Math.random() * 6 + 's';
+                starsContainer.appendChild(firefly);
+            }
+        }
+
+        // Load question
+        function loadQuestion() {
+            const question = questions[currentQuestion];
+            
+            document.getElementById('current-question').textContent = currentQuestion + 1;
+            document.getElementById('question-number').textContent = `Question ${currentQuestion + 1}`;
+            document.getElementById('picture').textContent = question.picture;
+            document.getElementById('sentence').innerHTML = question.sentence.replace('___', '<span class="blank">?</span>');
+            
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'option-btn';
+                button.textContent = option;
+                button.onclick = () => selectAnswer(index);
+                optionsContainer.appendChild(button);
+            });
+            
+            answered = false;
+        }
+
+        // Select answer
+        function selectAnswer(selectedIndex) {
+            if (answered) return;
+            
+            answered = true;
+            const question = questions[currentQuestion];
+            const options = document.querySelectorAll('.option-btn');
+            
+            options.forEach((btn, index) => {
+                if (index === question.correct) {
+                    btn.classList.add('correct');
+                } else if (index === selectedIndex && index !== question.correct) {
+                    btn.classList.add('wrong');
+                }
+                btn.style.pointerEvents = 'none';
+            });
+            
+            if (selectedIndex === question.correct) {
+                score++;
+                document.getElementById('score').textContent = score;
+                // Update blank with correct answer
+                document.querySelector('.blank').textContent = question.options[question.correct];
+                document.querySelector('.blank').style.background = 'rgba(86, 171, 47, 0.3)';
+                document.querySelector('.blank').style.borderColor = '#56ab2f';
+            } else {
+                document.querySelector('.blank').textContent = question.options[question.correct];
+                document.querySelector('.blank').style.background = 'rgba(231, 76, 60, 0.3)';
+                document.querySelector('.blank').style.borderColor = '#e74c3c';
+            }
+            
+            // Auto advance to next question after 2 seconds
+            setTimeout(() => {
+                nextQuestion();
+            }, 2000);
+        }
+
+        // Next question
+        function nextQuestion() {
+            currentQuestion++;
+            
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Show results
+        function showResults() {
+            document.getElementById('question-container').style.display = 'none';
+            document.getElementById('result-container').classList.add('show');
+            
+            const percentage = Math.round((score / questions.length) * 100);
+            document.getElementById('final-score').textContent = `${score}/${questions.length} (${percentage}%)`;
+            
+            let message;
+            if (percentage >= 90) {
+                message = "🌟 Amazing! You're a Past Simple master! / เก่งมาก! คุณเป็นเจ้าแห่ง Past Simple! 🌟";
+            } else if (percentage >= 70) {
+                message = "🎯 Great job! You understand Past Simple well! / ดีมาก! คุณเข้าใจ Past Simple ดีแล้ว! 🎯";
+            } else if (percentage >= 50) {
+                message = "👍 Good work! Keep practicing Past Simple! / ทำได้ดี! ฝึกฝน Past Simple ต่อไป! 👍";
+            } else {
+                message = "💪 Keep learning! Past Simple will get easier! / เรียนต่อไป! Past Simple จะง่ายขึ้น! 💪";
+            }
+            
+            document.getElementById('result-message').textContent = message;
+        }
+
+        // Restart game
+        function restartGame() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('score').textContent = score;
+            document.getElementById('question-container').style.display = 'block';
+            document.getElementById('result-container').classList.remove('show');
+            loadQuestion();
+        }
+
+        // Next game level (placeholder function - can be customized)
+        function nextGameLevel() {
+            alert('🎮 Next Game Coming Soon! / เกมถัดไปเร็วๆ นี้!\n\n🚀 Features to come:\n- Present Perfect Quiz\n- Future Tense Quiz\n- Mixed Tenses Challenge\n\n✨ Stay tuned! / รอติดตามนะ!');
+        }
+
+        // Initialize game
+        createStars();
+        loadQuestion();
+    </script>
+</body>
+</html>

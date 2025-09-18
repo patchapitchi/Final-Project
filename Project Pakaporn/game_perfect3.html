@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Present Perfect Listening Adventure Quiz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Enhanced Animated Background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        .star.small {
+            width: 2px;
+            height: 2px;
+        }
+
+        .star.medium {
+            width: 3px;
+            height: 3px;
+        }
+
+        .star.large {
+            width: 4px;
+            height: 4px;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .firefly {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #ffd700;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #ffd700;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.7; }
+            25% { transform: translateY(-30px) translateX(20px); opacity: 1; }
+            50% { transform: translateY(-15px) translateX(-25px); opacity: 0.8; }
+            75% { transform: translateY(-40px) translateX(10px); opacity: 0.9; }
+        }
+
+        /* Game Container */
+        .game-container {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .game-title {
+            text-align: center;
+            color: #fff;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            0% { text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 215, 0, 0.3); }
+            100% { text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.6); }
+        }
+
+        .game-subtitle {
+            text-align: center;
+            color: #e8f5e8;
+            font-size: 1.3rem;
+            margin-bottom: 35px;
+            font-weight: 500;
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 18px 30px;
+            border-radius: 20px;
+            margin-bottom: 35px;
+            color: #fff;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 0 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+
+        .question-container {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: inset 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-number {
+            color: #ffd700;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .listening-instruction {
+            color: #fff;
+            font-size: 1.4rem;
+            margin: 25px 0;
+            line-height: 1.7;
+            font-weight: 500;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+        }
+
+        .sound-button {
+            background: linear-gradient(45deg, #FF6B6B, #FF8E53);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 20px 35px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+            margin-bottom: 35px;
+            font-weight: 600;
+        }
+
+        .sound-button:hover {
+            background: linear-gradient(45deg, #FF8E53, #FF6B6B);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.5);
+        }
+
+        .sound-button:active {
+            background: linear-gradient(45deg, #E55353, #E07B39);
+            transform: scale(0.98);
+        }
+
+        .sound-button.playing {
+            background: linear-gradient(45deg, #E55353, #E07B39);
+            animation: pulse-playing 1s infinite;
+        }
+
+        @keyframes pulse-playing {
+            0%, 100% { box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4); }
+            50% { box-shadow: 0 8px 30px rgba(255, 107, 107, 0.8); }
+        }
+
+        .sentence {
+            color: #fff;
+            font-size: 1.8rem;
+            margin: 25px 0;
+            line-height: 1.7;
+            font-weight: 500;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+        }
+
+        .blank {
+            display: inline-block;
+            min-width: 140px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.3);
+            border: 3px dashed #ffd700;
+            border-radius: 12px;
+            margin: 0 8px;
+            vertical-align: middle;
+            line-height: 44px;
+            text-align: center;
+            color: #ffd700;
+            font-weight: 700;
+            font-size: 1.3rem;
+            transition: all 0.4s ease;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin: 35px 0;
+        }
+
+        .option-btn {
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border: none;
+            padding: 18px 25px;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .option-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+            background: linear-gradient(45deg, #764ba2 0%, #667eea 100%);
+        }
+
+        .option-btn.correct {
+            background: linear-gradient(45deg, #56ab2f 0%, #a8e6cf 100%);
+            animation: pulse 0.8s;
+            box-shadow: 0 0 25px rgba(86, 171, 47, 0.5);
+        }
+
+        .option-btn.wrong {
+            background: linear-gradient(45deg, #e74c3c 0%, #c0392b 100%);
+            animation: shake 0.8s;
+            box-shadow: 0 0 25px rgba(231, 76, 60, 0.5);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .feedback {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .correct-feedback {
+            background: linear-gradient(45deg, #4CAF50, #81C784);
+            color: white;
+        }
+
+        .incorrect-feedback {
+            background: linear-gradient(45deg, #f44336, #e57373);
+            color: white;
+        }
+
+        .result-container {
+            text-align: center;
+            color: #fff;
+            display: none;
+        }
+
+        .result-container.show {
+            display: block;
+        }
+
+        .final-score {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin: 25px 0;
+            background: linear-gradient(45deg, #ff9a56, #feca57, #48cae4, #a8e6cf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbow 3s infinite;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes rainbow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .restart-btn {
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border: none;
+            padding: 18px 35px;
+            border-radius: 30px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 15px 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+        }
+
+        .play-icon {
+            animation: pulse-icon 2s infinite;
+        }
+
+        @keyframes pulse-icon {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .game-container {
+                margin: 0 10px;
+                padding: 25px;
+            }
+            
+            .game-title {
+                font-size: 2.2rem;
+            }
+            
+            .sentence {
+                font-size: 1.5rem;
+            }
+
+            .options {
+                grid-template-columns: 1fr;
+            }
+
+            .score-board {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .progress-bar {
+                margin: 0;
+                order: -1;
+            }
+
+            .sound-button {
+                padding: 15px 25px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Game Container -->
+    <div class="game-container">
+        <h1 class="game-title">Present Perfect Listening Adventure</h1>
+        <p class="game-subtitle">ฟังประโยคและเติมคำ Present Perfect ที่ถูกต้อง</p>
+        
+        <div class="score-board">
+            <div>คำถามที่: <span id="current-question">1</span> / <span id="total-questions">10</span></div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill" style="width: 10%;"></div>
+            </div>
+            <div>คะแนน: <span id="score">0</span></div>
+        </div>
+
+        <div class="question-container" id="question-container">
+            <div class="question-number" id="question-number">คำถามที่ 1</div>
+            
+            <div class="listening-instruction">
+                🎧 กดปุ่มเพื่อฟังประโยค แล้วเลือกคำที่เหมาะสม
+            </div>
+
+            <button class="sound-button" id="sound-button">
+                <i class="fas fa-play play-icon"></i>
+                <span>ฟังประโยค</span>
+            </button>
+
+            <div class="sentence" id="sentence"></div>
+            <div class="options" id="options"></div>
+            <div id="feedback" class="feedback" style="display: none;"></div>
+        </div>
+
+        <div class="result-container" id="result-container">
+            <h2>Quiz Complete!</h2>
+            <div class="final-score" id="final-score"></div>
+            <p id="result-message"></p>
+            <button class="restart-btn" onclick="restartGame()">
+                <i class="fas fa-redo"></i>
+                เริ่มใหม่
+            </button>
+            <a href="lession.html" class="restart-btn">Back Home</a>
+           <button class="restart-btn" onclick="location.href='pp.html'">
+                    <span>Back to lession</span>
+                    </button>
+        </div>
+    </div>
+
+    <script>
+        // Quiz data with present perfect fill-in-the-blank questions
+        const questions = [
+            { 
+                sentence: "I have finished my homework already.", 
+                display: "I ____ my homework already.", 
+                blank: "have finished",
+                choices: ["have finished", "finished", "finish", "am finishing"]
+            },
+            { 
+                sentence: "She has visited Paris three times.", 
+                display: "She ____ Paris three times.", 
+                blank: "has visited",
+                choices: ["visited", "has visited", "visits", "is visiting"]
+            },
+            { 
+                sentence: "They have lived here since 2010.", 
+                display: "They ____ here since 2010.", 
+                blank: "have lived",
+                choices: ["lived", "live", "have lived", "are living"]
+            },
+            { 
+                sentence: "He has worked for this company for five years.", 
+                display: "He ____ for this company for five years.", 
+                blank: "has worked",
+                choices: ["worked", "works", "has worked", "is working"]
+            },
+            { 
+                sentence: "We have seen this movie before.", 
+                display: "We ____ this movie before.", 
+                blank: "have seen",
+                choices: ["saw", "see", "have seen", "are seeing"]
+            },
+            { 
+                sentence: "The dog has eaten all its food.", 
+                display: "The dog ____ all its food.", 
+                blank: "has eaten",
+                choices: ["ate", "eats", "has eaten", "is eating"]
+            },
+            { 
+                sentence: "My sister has cooked dinner for us.", 
+                display: "My sister ____ dinner for us.", 
+                blank: "has cooked",
+                choices: ["cooked", "cooks", "has cooked", "is cooking"]
+            },
+            { 
+                sentence: "The students have studied English for two hours.", 
+                display: "The students ____ English for two hours.", 
+                blank: "have studied",
+                choices: ["studied", "study", "have studied", "are studying"]
+            },
+            { 
+                sentence: "It has rained every day this week.", 
+                display: "It ____ every day this week.", 
+                blank: "has rained",
+                choices: ["rained", "rains", "has rained", "is raining"]
+            },
+            { 
+                sentence: "We have danced together many times.", 
+                display: "We ____ together many times.", 
+                blank: "have danced",
+                choices: ["danced", "dance", "have danced", "are dancing"]
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        // Initialize stars and fireflies
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            
+            // Create stars
+            for (let i = 0; i < 120; i++) {
+                const star = document.createElement('div');
+                star.className = `star ${['small', 'medium', 'large'][Math.floor(Math.random() * 3)]}`;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starsContainer.appendChild(star);
+            }
+
+            // Create fireflies
+            for (let i = 0; i < 20; i++) {
+                const firefly = document.createElement('div');
+                firefly.className = 'firefly';
+                firefly.style.left = Math.random() * 100 + '%';
+                firefly.style.top = Math.random() * 100 + '%';
+                firefly.style.animationDelay = Math.random() * 6 + 's';
+                starsContainer.appendChild(firefly);
+            }
+        }
+
+        // Enhanced Text-to-Speech function for clear pronunciation
+        function speakSentence(text) {
+            if ('speechSynthesis' in window) {
+                speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                // Wait for voices to load
+                const setVoiceAndSpeak = () => {
+                    const voices = speechSynthesis.getVoices();
+                    
+                    // Try to find the best English voice (prefer Google or native voices)
+                    const preferredVoices = [
+                        voices.find(voice => voice.name.includes('Google US English')),
+                        voices.find(voice => voice.name.includes('Microsoft David')),
+                        voices.find(voice => voice.name.includes('Microsoft Mark')),
+                        voices.find(voice => voice.lang === 'en-US' && voice.localService),
+                        voices.find(voice => voice.lang.startsWith('en-US')),
+                        voices.find(voice => voice.lang.startsWith('en'))
+                    ].filter(Boolean);
+                    
+                    if (preferredVoices.length > 0) {
+                        utterance.voice = preferredVoices[0];
+                    }
+                    
+                    // Optimal settings for clear pronunciation
+                    utterance.lang = 'en-US';
+                    utterance.rate = 0.75;  // Slightly slower for clarity
+                    utterance.pitch = 1.0;  // Natural pitch
+                    utterance.volume = 1.0; // Full volume
+                    
+                    // Visual feedback
+                    const soundButton = document.getElementById('sound-button');
+                    soundButton.classList.add('playing');
+                    
+                    utterance.onstart = () => {
+                        soundButton.classList.add('playing');
+                    };
+                    
+                    utterance.onend = () => {
+                        soundButton.classList.remove('playing');
+                    };
+                    
+                    utterance.onerror = () => {
+                        soundButton.classList.remove('playing');
+                    };
+                    
+                    speechSynthesis.speak(utterance);
+                };
+                
+                // If voices are not loaded yet, wait for them
+                if (speechSynthesis.getVoices().length === 0) {
+                    speechSynthesis.addEventListener('voiceschanged', setVoiceAndSpeak, { once: true });
+                } else {
+                    setVoiceAndSpeak();
+                }
+            }
+        }
+
+        // Load question
+        function loadQuestion() {
+            const question = questions[currentQuestion];
+            
+            document.getElementById('current-question').textContent = currentQuestion + 1;
+            document.getElementById('question-number').textContent = `คำถามที่ ${currentQuestion + 1}`;
+            document.getElementById('sentence').innerHTML = question.display.replace('____', '<span class="blank">____</span>');
+            
+            // Update progress bar
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progress-fill').style.width = progress + '%';
+            
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            // Shuffle choices for variety
+            const shuffledChoices = [...question.choices].sort(() => Math.random() - 0.5);
+            
+            shuffledChoices.forEach(choice => {
+                const button = document.createElement('button');
+                button.className = 'option-btn';
+                button.textContent = choice;
+                button.onclick = () => selectAnswer(choice);
+                optionsContainer.appendChild(button);
+            });
+            
+            answered = false;
+            document.getElementById('feedback').style.display = 'none';
+            
+            // Auto-play sentence after a short delay
+            setTimeout(() => {
+                if (!answered) {
+                    speakSentence(question.sentence);
+                }
+            }, 800);
+        }
+
+        // Select answer
+        function selectAnswer(selectedChoice) {
+            if (answered) return;
+            
+            answered = true;
+            const question = questions[currentQuestion];
+            const options = document.querySelectorAll('.option-btn');
+            const isCorrect = selectedChoice === question.blank;
+            
+            options.forEach(btn => {
+                btn.style.pointerEvents = 'none';
+                if (btn.textContent === question.blank) {
+                    btn.classList.add('correct');
+                } else if (btn.textContent === selectedChoice && !isCorrect) {
+                    btn.classList.add('wrong');
+                }
+            });
+            
+            // Update blank with correct answer
+            document.querySelector('.blank').textContent = question.blank;
+            
+            if (isCorrect) {
+                score++;
+                document.getElementById('score').textContent = score;
+                document.querySelector('.blank').style.background = 'rgba(86, 171, 47, 0.4)';
+                document.querySelector('.blank').style.borderColor = '#56ab2f';
+                document.getElementById('feedback').textContent = 'ถูกต้อง! เยี่ยมมาก!';
+                document.getElementById('feedback').className = 'feedback correct-feedback';
+            } else {
+                document.querySelector('.blank').style.background = 'rgba(231, 76, 60, 0.4)';
+                document.querySelector('.blank').style.borderColor = '#e74c3c';
+                document.getElementById('feedback').textContent = `ผิด! คำตอบที่ถูกคือ "${question.blank}"`;
+                document.getElementById('feedback').className = 'feedback incorrect-feedback';
+            }
+            
+            document.getElementById('feedback').style.display = 'block';
+            
+            // Auto move to next question after 2.5 seconds
+            setTimeout(() => {
+                currentQuestion++;
+                
+                if (currentQuestion < questions.length) {
+                    loadQuestion();
+                } else {
+                    showResults();
+                }
+            }, 2500);
+        }
+
+        // Show results
+        function showResults() {
+            document.getElementById('question-container').style.display = 'none';
+            document.getElementById('result-container').classList.add('show');
+            
+            const percentage = Math.round((score / questions.length) * 100);
+            document.getElementById('final-score').textContent = `${score}/${questions.length} (${percentage}%)`;
+            
+            let message;
+            if (percentage >= 90) {
+                message = "สุดยอด! คุณฟังและเติมคำ Present Perfect ได้ยอดเยี่ยม!";
+            } else if (percentage >= 70) {
+                message = "ดีเยี่ยม! ทักษะการฟังและ Present Perfect ดีมาก!";
+            } else if (percentage >= 50) {
+                message = "ดีมาก! ฝึกฟังต่อไปจะเก่งขึ้นแน่นอน!";
+            } else {
+                message = "ไม่เป็นไร ลองฟังใหม่นะ! ฝึกฝน Present Perfect เพิ่มเติม!";
+            }
+            
+            document.getElementById('result-message').textContent = message;
+        }
+
+        // Restart game
+        function restartGame() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('score').textContent = score;
+            document.getElementById('question-container').style.display = 'block';
+            document.getElementById('result-container').classList.remove('show');
+            loadQuestion();
+        }
+
+        // Sound button event
+        document.getElementById('sound-button').addEventListener('click', function() {
+            const question = questions[currentQuestion];
+            speakSentence(question.sentence);
+        });
+
+        // Initialize game
+        createStars();
+        
+        // Start the game when voices are ready
+        if (speechSynthesis.getVoices().length === 0) {
+            speechSynthesis.addEventListener('voiceschanged', () => {
+                loadQuestion();
+            });
+        } else {
+            loadQuestion();
+        }
+    </script>
+</body>
+</html>

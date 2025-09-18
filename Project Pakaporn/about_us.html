@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: 
+                radial-gradient(circle at 15% 85%, rgba(33, 150, 243, 0.2) 0%, transparent 40%),
+                radial-gradient(circle at 85% 15%, rgba(63, 81, 181, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(25, 118, 210, 0.15) 0%, transparent 60%),
+                linear-gradient(135deg, #0a0a23 0%, #1a1a3a 20%, #1e3a5f 40%, #2c5282 60%, #1a202c 80%, #050810 100%);
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .about-container {
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #FFD700;
+            text-shadow: 
+                0 0 10px #FFD700,
+                0 0 20px #FFD700,
+                0 0 30px #FFA500;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        .about-content {
+            color: #ffffff;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .about-content h2 {
+            color: #90caf9;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            margin-top: 25px;
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+            text-indent: 30px;
+        }
+
+        .back-button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(145deg, #1976d2, #2196f3, #42a5f5);
+            color: white;
+            border: 2px solid #90caf9;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(25, 118, 210, 0.4);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .back-button:hover {
+            background: linear-gradient(145deg, #42a5f5, #64b5f6, #90caf9);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(25, 118, 210, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .about-container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .about-content {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="about-container">
+        <h1>About Us</h1>
+        <div class="about-content">
+            <h2>Welcome to Our English Learning Platform</h2>
+            <p>
+                เป็นแพลตฟอร์มการเรียนรู้ที่จัดทำขึ้นเพื่อส่งเสริมการเรียนรู้ภาษาอังกฤษขั้นพื้นฐาน สำหรับนักเรียนระดับชั้นประถมศึกษาปีที่ 6 โดยเน้นการเรียนรู้เรื่อง กริยา Verb to Be ซึ่งเป็นพื้นฐานสำคัญในการเรียนรู้ภาษาอังกฤษ <br> 
+                เรามุ่งหวังให้แพลตฟอร์มนี้เป็นพื้นที่แห่งการเรียนรู้ที่ทั้ง สนุกและมีประสิทธิภาพ เพื่อส่งเสริมความเข้าใจ ความมั่นใจ และความรักในการเรียนรู้ภาษาอังกฤษของนักเรียน
+            </p>
+            
+            <h2>Our Mission</h2>
+            <p>
+                ภารกิจของเราคือการมอบบทเรียนไวยากรณ์ภาษาอังกฤษที่ชัดเจน ครอบคลุม และนำไปใช้ได้จริง เพื่อช่วยให้นักเรียนมีความมั่นใจในทักษะทางภาษา เราเชื่อว่าการเรียนรู้ไวยากรณ์ควรเป็นทั้งเรื่องที่ให้ความรู้และสนุกไปพร้อมกัน
+
+            </p>
+            
+            <h2>What We Offer</h2>
+            <p>
+                เรามุ่งเน้นไปที่แนวคิดพื้นฐานของไวยากรณ์ภาษาอังกฤษ รวมถึงกริยา "To Be" ในรูปแบบต่างๆ (Present Simple, Past Tense, Present Perfect) และรูปแบบกริยา 3 (Verb 3) แต่ละบทเรียนได้รับการออกแบบอย่างพิถีพิถันเพื่อให้ผู้เรียนสามารถเรียนรู้ได้อย่างเป็นขั้นตอน พร้อมตัวอย่างที่นำไปใช้ได้จริง
+
+            </p>
+            
+            <h2>Our Teaching Philosophy</h2>
+            <p>
+                เรามีความเชื่อว่าการเรียนรู้ไวยากรณ์ควรเป็นสิ่งที่โต้ตอบได้และน่าจดจำ บทเรียนของเราผสมผสานวิธีการสอนแบบดั้งเดิมเข้ากับการนำเสนอในรูปแบบดิจิทัลสมัยใหม่ เพื่อสร้างประสบการณ์การเรียนรู้ที่น่าสนใจและช่วยให้นักเรียนจดจำเนื้อหาได้อย่างมีประสิทธิภาพ
+
+            </p>
+            
+            <h2>Contact Us</h2>
+            <p>
+                เรายินดีรับฟังความคิดเห็นจากผู้เรียนเสมอ และมุ่งมั่นในการปรับปรุงเนื้อหาให้ดียิ่งขึ้น หากคุณมีคำถาม ข้อเสนอแนะ หรือจำเป็นต้องได้รับความช่วยเหลือเพิ่มเติมในการเรียนไวยากรณ์ภาษาอังกฤษ อย่าลังเลที่จะติดต่อเรา pakaporn.msw@gmail.com
+
+            </p>
+            <h2>Developed by</h2>
+            <p>
+                น.ส.พัชริดา สุดจิตจูล ปวช.3 66209010011 <br>
+                น.ส.ภคพร เมืองสมหวัง ปวช.3 66209010012 <br>
+                น.ส.มัสวี พุทธมีผล ปวช.3 66209010013 <br>
+                สาขาวิชาเทคโนโลยีสารสนเทศ วิทยาลัยเทคนิคสมุทรสาคร
+            </p>
+        </div>
+        <a href="lession.html" class="back-button">← Back to Lessons</a>
+    </div>
+</body>
+</html>
